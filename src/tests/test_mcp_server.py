@@ -16,19 +16,24 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
 
-# Try to import MCP server components – skip all tests if mcp is not installed
+# Skip all tests only when the mcp package itself is not installed.  If mcp is
+# installed but alfanous_mcp fails to import (for example after an incompatible
+# mcp release), that ImportError must fail the run instead of skipping it.
 try:
-    from alfanous_mcp.mcp_server import (
-        search_quran, search_translations, get_quran_info, suggest_query,
-        get_ai_rules, search_quran_by_themes, search_quran_by_stats,
-        search_quran_by_position, correct_query, search_by_word_linguistics,
-        get_word_children_schema, list_field_values,
-    )
+    import mcp  # noqa: F401
     MCP_AVAILABLE = True
 except ImportError:
     MCP_AVAILABLE = False
     pytestmark = pytest.mark.skip(
         reason="MCP dependencies not installed. Install with: pip install mcp"
+    )
+
+if MCP_AVAILABLE:
+    from alfanous_mcp.mcp_server import (
+        search_quran, search_translations, get_quran_info, suggest_query,
+        get_ai_rules, search_quran_by_themes, search_quran_by_stats,
+        search_quran_by_position, correct_query, search_by_word_linguistics,
+        get_word_children_schema, list_field_values,
     )
 
 
