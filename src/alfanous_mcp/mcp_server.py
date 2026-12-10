@@ -22,7 +22,12 @@ Usage:
 import logging
 from typing import Optional, Any
 
-from mcp.server.fastmcp import FastMCP
+try:
+    # mcp >= 2.0 renamed FastMCP to MCPServer and moved it to mcp.server.mcpserver
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    # mcp 1.x
+    from mcp.server.fastmcp import FastMCP
 
 import alfanous.api as alfanous_api
 from alfanous import paths as PATHS
