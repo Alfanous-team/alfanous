@@ -5,7 +5,7 @@ import logging
 import re
 
 from whoosh.analysis import RegexTokenizer, Filter, LowercaseFilter, MultiFilter  # StandardAnalyzer,
-from alfanous.Support.pyarabic.main import strip_tashkeel, strip_tatweel, normalize_spellerrors, \
+from alfanous.Support.pyarabic.main import strip_tashkeel, strip_tatweel, strip_shadda, normalize_spellerrors, \
     normalize_hamza, normalize_lamalef, normalize_uthmani_symbols  # , HARAKAT_pat,
 
 from alfanous.constants import INVERTEDSHAPING
@@ -56,6 +56,7 @@ class QArabicSymbolsFilter(Filter):
         self._tashkil = tashkil
         self._spellerrors = spellerrors
         self._hamza = hamza
+        self._shadda = shadda
         self._uthmani_symbols = uthmani_symbols
 
     def normalize_all(self, text):
@@ -66,6 +67,8 @@ class QArabicSymbolsFilter(Filter):
 
         if self._tashkil:
             text = strip_tashkeel(text)
+        elif self._shadda:
+            text = strip_shadda(text)
 
         if self._spellerrors:
             text = normalize_spellerrors(text)

@@ -730,3 +730,15 @@ def test_shingle_filter_noise_only_query_mode_yields_nothing():
     """A single-character noise token alone yields nothing even in query mode."""
     assert _tokenize_query(QShingleAnalyzer, "ص") == []
     assert _tokenize_query(QShingleAnalyzer, "ق") == []
+
+
+def test_arabic_symbols_filter_shadda_only():
+    """QArabicSymbolsFilter(shadda=True) should strip shadda even when tashkil=False."""
+    from alfanous.text_processing import QArabicSymbolsFilter
+
+    filt = QArabicSymbolsFilter(shaping=False, tashkil=False, shadda=True)
+    # "اللَّه" contains shadda (\u0651) and fatha (\u064e); only shadda should be removed
+    result = filt.normalize_all("الل\u0651\u064eه")
+    assert "\u0651" not in result
+    assert "\u064e" in result
+    assert result == "الل\u064eه"
